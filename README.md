@@ -16,10 +16,6 @@ Next.js · TypeScript · Claude · PubMed · OpenAlex · Supabase
 
 ![Elpis landing page](docs/screenshots/landing.png)
 
-> **Not legal advice.** Elpis is a drafting tool, not a law firm. Every fact, quotation,
-> citation and exhibit it produces must be checked by the petitioner (ideally with an
-> immigration attorney) before anything is filed.
-
 ## Why Elpis
 
 The EB-1A "extraordinary ability" green card lets researchers petition for themselves,
