@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Elpis logo">
+  <rect width="40" height="40" rx="7" fill="#141414"/>
+  <g stroke="#fff" stroke-width="2.1" stroke-linecap="round">
+    <line x1="17" y1="18" x2="23" y2="18"/>
+    <line x1="14" y1="21.75" x2="26" y2="21.75"/>
+    <line x1="12.5" y1="25.5" x2="27.5" y2="25.5"/>
+    <line x1="14" y1="29.25" x2="26" y2="29.25"/>
+    <line x1="16.5" y1="33" x2="23.5" y2="33"/>
+  </g>
+  <path d="M20 4.5C20.7 8 21.3 8.6 24.8 9.3C21.3 10 20.7 10.6 20 14.1C19.3 10.6 18.7 10 15.2 9.3C18.7 8.6 19.3 8 20 4.5Z" fill="#7bbba6"/>
+</svg>

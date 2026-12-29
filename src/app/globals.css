@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Elpis interface system: a quiet, framed, technical look.
+ * - Ground: warm light grey; raised surfaces a step lighter; one hairline.
+ * - Type: IBM Plex Sans (headlines light 300, text 400/500), IBM Plex Mono
+ *   for small labels and buttons (uppercase, lightly tracked).
+ * - Shapes: rectangles with small corners (6px controls, 10px cards).
+ * - Colour: near-black ink; green only for status, links and highlights.
+ * - Structure: framed content column (rails), hairline section rules,
+ *   "+" marks at corners, faint square grid inside visual panels.
+ */
+
+:root {
+  --hairline: rgba(20, 20, 20, 0.08);
+  --hairline-strong: rgba(20, 20, 20, 0.16);
+  --grid-line: rgba(20, 20, 20, 0.055);
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 10px;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-paper text-[16px] leading-[1.6] text-ink antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: #d5ebe3;
+}
+
+:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 2px;
+}
+
+/* "font-serif" is the headline style: a tight grotesk at 500. */
+.font-serif {
+  font-weight: 500;
+  letter-spacing: -0.032em;
+}
+
+@layer components {
+  /* Buttons: rectangles, mono uppercase labels. Hover steps, press settles. */
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[8px] px-5 py-2 font-mono text-[12.5px] font-medium uppercase leading-none tracking-[0.05em] transition-[background-color,border-color,color,transform] duration-150 ease-out hover:-translate-y-px active:translate-y-0 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink text-white hover:bg-black;
+  }
+
+  .btn-secondary {
+    @apply btn border border-[color:var(--hairline-strong)] bg-transparent text-ink hover:border-ink hover:bg-paper-raised;
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-soft hover:bg-ink/[0.05] hover:text-ink;
+  }
+
+  .btn-light {
+    @apply btn bg-white text-ink hover:bg-paper-raised;
+  }
+
+  .btn-dark-ghost {
+    @apply btn border border-white/25 text-white/85 hover:border-white/60 hover:text-white;
+  }
+
+  .link {
+    @apply font-medium text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:decoration-ink;
+  }
+
+  /* One card: a raised surface with one hairline and small corners. */
+  .card {
+    @apply rounded-[14px] border border-[color:var(--hairline)] bg-paper-raised;
+  }
+
+  .glass {
+    @apply border border-[color:var(--hairline)] bg-paper-raised;
+  }
+
+  .glass-dark {
+    @apply border border-white/10 bg-night-800;
+  }
+
+  .card-hover {
+    @apply transition-[transform,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-[color:var(--hairline-strong)];
+  }
+
+  .input {
+    @apply min-h-[44px] w-full rounded-[8px] border border-[color:var(--hairline-strong)] bg-white px-3.5 py-2.5 text-[16px] text-ink transition-colors placeholder:text-ink-faint hover:border-ink/40 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/10;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[14px] font-medium text-ink-soft;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-[4px] px-2 py-0.5 text-[12.5px] font-medium leading-5;
+  }
+
+  /* Small labels: mono, uppercase, lightly tracked. */
+  .eyebrow {
+    @apply font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-ink-faint;
+  }
+
+  .mono-label {
+    @apply font-mono text-[12px] uppercase tracking-[0.08em] text-ink-faint;
+  }
+
+  /* A phrase picked out in a headline. */
+  .mark {
+    @apply rounded-[3px] bg-brand-100/80 px-1 text-ink;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Faint square grid inside visual panels. */
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* The framed column: rails on both sides. */
+  .frame {
+    @apply relative mx-auto w-full max-w-[1280px] border-x border-[color:var(--hairline)];
+  }
+
+  .page-shell {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  .app-bg {
+    @apply pointer-events-none fixed inset-0 -z-10 overflow-hidden;
+  }
+
+  .grain {
+    @apply hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

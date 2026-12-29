@@ -1,0 +1,11 @@
+# Never upload secrets or local data to Vercel.
+.env
+.env.*
+!.env.example
+.data
+.next
+node_modules
+.claude
+graphify-out
+coverage
+*.log
